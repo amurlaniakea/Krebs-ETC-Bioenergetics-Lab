@@ -47,3 +47,10 @@ Simulateur éducatif trilingue (**ES / EN / FR**) sans dépendance externe sur H
 ### Auteur et licence
 - **Auteur :** Pedro Sordo Martínez (`amurlaniakea@gmail.com`) — [GitHub](https://github.com/amurlaniakea/Krebs-ETC-Bioenergetics-Lab) · [Blog](https://dev.to/magopredator)
 - **Licence :** `AGPL-3.0-or-later`.
+
+
+## Live Demo & Citation (v1.0.0)
+
+- **Live App (GitHub Pages):** https://amurlaniakea.github.io/Krebs-ETC-Bioenergetics-Lab/
+- **Release v1.0.0 DOI:** https://doi.org/10.5281/zenodo.25070225 (`10.5281/zenodo.25070225`)
+- **All Versions Concept DOI:** https://doi.org/10.5281/zenodo.25070224 (`10.5281/zenodo.25070224`)
