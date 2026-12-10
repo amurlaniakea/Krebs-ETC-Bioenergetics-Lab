@@ -56,4 +56,12 @@ describe("Bioenergetics physics & enzyme kinetics", () => {
     const wf = fs.readFileSync(".github/workflows/pages.yml", "utf8");
     assert.match(wf, /actions\/upload-pages-artifact@v4/);
   });
+
+  it("includes valid CITATION.cff metadata with Zenodo DOIs", () => {
+    const cff = fs.readFileSync("CITATION.cff", "utf8");
+    assert.match(cff, /cff-version: 1\.2\.0/);
+    assert.match(cff, /10\.5281\/zenodo\.25070225/);
+    assert.match(cff, /10\.5281\/zenodo\.25070224/);
+    assert.match(cff, /AGPL-3\.0-or-later/);
+  });
 });

@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+cff-version: 1.2.0
+title: "Krebs & ETC Bioenergetics Lab"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: "Sordo Martínez"
+    given-names: "Pedro"
+    alias: "MagoPredator"
+    email: "amurlaniakea@gmail.com"
+repository-code: "https://github.com/amurlaniakea/Krebs-ETC-Bioenergetics-Lab"
+url: "https://amurlaniakea.github.io/Krebs-ETC-Bioenergetics-Lab/"
+abstract: "Zero-dependency trilingual (ES/EN/FR) HTML5 Canvas simulator for mitochondrial bioenergetics: Krebs cycle, Electron Transport Chain (Complexes I-IV), and ATP synthase."
+keywords:
+  - bioenergetics
+  - mitochondria
+  - krebs-cycle
+  - electron-transport-chain
+  - atp-synthase
+  - html5-canvas
+license: AGPL-3.0-or-later
+version: 1.0.0
+date-released: "2026-12-10"
+doi: "10.5281/zenodo.25070225"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25070224"
+    description: "Concept DOI representing all versions of Krebs & ETC Bioenergetics Lab"
+  - type: doi
+    value: "10.5281/zenodo.25070225"
+    description: "Versioned DOI for release v1.0.0"
