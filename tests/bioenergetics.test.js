@@ -38,4 +38,17 @@ describe("Bioenergetics physics & enzyme kinetics", () => {
     assert.equal(bio.michaelisMenten(100, 0, 10), 0);
     assert.ok(bio.atpSynthesisRate(-200) > bio.atpSynthesisRate(-110));
   });
+
+  it("provides severe hypoxia and DNP uncoupler presets reducing PMF and ATP rate", () => {
+    const norm = bio.applyBioPreset("normoxia");
+    const hyp = bio.applyBioPreset("hypoxia");
+    const dnp = bio.applyBioPreset("dnp");
+    assert.ok(hyp.oxygen <= 0.1);
+    assert.ok(dnp.dnpUncoupler >= 0.7);
+    const pmfNorm = bio.protonMotiveForceMv(norm.deltaPsiMv, norm.deltaPh);
+    const pmfHyp = bio.protonMotiveForceMv(hyp.deltaPsiMv, hyp.deltaPh);
+    const pmfDnp = bio.protonMotiveForceMv(dnp.deltaPsiMv, dnp.deltaPh);
+    assert.ok(bio.atpSynthesisRate(pmfNorm) > bio.atpSynthesisRate(pmfHyp));
+    assert.ok(bio.atpSynthesisRate(pmfNorm) > bio.atpSynthesisRate(pmfDnp));
+  });
 });

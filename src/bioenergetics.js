@@ -25,4 +25,15 @@ function atpSynthesisRate(pmfMv, maxRate = 100, halfPmf = -130, hill = 3.2) {
   return maxRate * (num / (Math.pow(k, hill) + num));
 }
 
-module.exports = { R, F, T_37C, nernstChemicalPotentialMv, protonMotiveForceMv, michaelisMenten, atpSynthesisRate };
+
+const BIO_PRESETS = {
+  normoxia: { oxygen: 1.0, glucose: 1.0, dnpUncoupler: 0.0, deltaPsiMv: -165, deltaPh: 0.8 },
+  hypoxia: { oxygen: 0.08, glucose: 0.85, dnpUncoupler: 0.0, deltaPsiMv: -75, deltaPh: 0.25 },
+  dnp: { oxygen: 1.0, glucose: 1.0, dnpUncoupler: 0.85, deltaPsiMv: -45, deltaPh: 0.15 }
+};
+
+function applyBioPreset(name) {
+  return BIO_PRESETS[name] || BIO_PRESETS.normoxia;
+}
+
+module.exports = {R, F, T_37C, nernstChemicalPotentialMv, protonMotiveForceMv, michaelisMenten, atpSynthesisRate, BIO_PRESETS, applyBioPreset };
