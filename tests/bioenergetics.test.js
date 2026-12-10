@@ -51,4 +51,9 @@ describe("Bioenergetics physics & enzyme kinetics", () => {
     assert.ok(bio.atpSynthesisRate(pmfNorm) > bio.atpSynthesisRate(pmfHyp));
     assert.ok(bio.atpSynthesisRate(pmfNorm) > bio.atpSynthesisRate(pmfDnp));
   });
+
+  it("uses upload-pages-artifact@v4 in GitHub Pages workflow", () => {
+    const wf = fs.readFileSync(".github/workflows/pages.yml", "utf8");
+    assert.match(wf, /actions\/upload-pages-artifact@v4/);
+  });
 });
