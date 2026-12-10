@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070225.svg)](https://doi.org/10.5281/zenodo.25070225)
+
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # Krebs-ETC-Bioenergetics-Lab
 
