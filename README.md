@@ -54,5 +54,5 @@ Simulateur éducatif trilingue (**ES / EN / FR**) sans dépendance externe sur H
 ## Live Demo & Citation (v1.0.1)
 
 - **Live App (GitHub Pages):** https://amurlaniakea.github.io/Krebs-ETC-Bioenergetics-Lab/
-- **Release v1.0.0 DOI:** https://doi.org/10.5281/zenodo.25070543 (`10.5281/zenodo.25070543`)
+- **Release v1.0.1 DOI:** https://doi.org/10.5281/zenodo.25070543 (`10.5281/zenodo.25070543`)
 - **All Versions Concept DOI:** https://doi.org/10.5281/zenodo.25070224 (`10.5281/zenodo.25070224`)

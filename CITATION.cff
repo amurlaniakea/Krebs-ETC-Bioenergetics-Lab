@@ -21,11 +21,11 @@ keywords:
 license: AGPL-3.0-or-later
 version: 1.0.1
 date-released: "2026-12-10"
-doi: "10.5281/zenodo.25070225"
+doi: "10.5281/zenodo.25070543"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25070224"
     description: "Concept DOI representing all versions of Krebs & ETC Bioenergetics Lab"
   - type: doi
-    value: "10.5281/zenodo.25070225"
-    description: "Versioned DOI for release v1.0.0"
+    value: "10.5281/zenodo.25070543"
+    description: "Versioned DOI for release v1.0.1"
