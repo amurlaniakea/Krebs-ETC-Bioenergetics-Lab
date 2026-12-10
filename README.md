@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070225.svg)](https://doi.org/10.5281/zenodo.25070225)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070543.svg)](https://doi.org/10.5281/zenodo.25070543)
 
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # Krebs-ETC-Bioenergetics-Lab
@@ -51,8 +51,8 @@ Simulateur éducatif trilingue (**ES / EN / FR**) sans dépendance externe sur H
 - **Licence :** `AGPL-3.0-or-later`.
 
 
-## Live Demo & Citation (v1.0.0)
+## Live Demo & Citation (v1.0.1)
 
 - **Live App (GitHub Pages):** https://amurlaniakea.github.io/Krebs-ETC-Bioenergetics-Lab/
-- **Release v1.0.0 DOI:** https://doi.org/10.5281/zenodo.25070225 (`10.5281/zenodo.25070225`)
+- **Release v1.0.0 DOI:** https://doi.org/10.5281/zenodo.25070543 (`10.5281/zenodo.25070543`)
 - **All Versions Concept DOI:** https://doi.org/10.5281/zenodo.25070224 (`10.5281/zenodo.25070224`)
