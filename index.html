@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com> -->
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krebs-ETC-Bioenergetics-Lab | Laboratorio de Bioenergética Celular</title>
+  <style>
+    :root {
+      --bg-app: #060a12;
+      --bg-panel: #0d1424;
+      --bg-panel-alt: #121c32;
+      --bg-canvas: #070c17;
+      --border: #1e2d4a;
+      --border-accent: #2563eb;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-violet: #a78bfa;
+      --accent-blue: #3b82f6;
+      --shadow-glow: 0 0 24px rgba(34, 211, 238, 0.12);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-panel-alt: #f8fafc;
+      --bg-canvas: #e2e8f0;
+      --border: #cbd5e1;
+      --border-accent: #0284c7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-violet: #7c3aed;
+      --accent-blue: #2563eb;
+      --shadow-glow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Bar */
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent-cyan);
+    }
+
+    .brand-motto {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn, .lang-btn {
+      background: var(--bg-panel-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover, .lang-btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      padding: 0.18rem;
+      gap: 0.18rem;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 0.28rem 0.55rem;
+      border-radius: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-cyan);
+      color: #04101d;
+      font-weight: 800;
+    }
+
+    /* Main Grid */
+    main {
+      flex: 1;
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 1120px) {
+      main {
+        grid-template-columns: 1.65fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1rem;
+      box-shadow: var(--shadow-glow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text-main);
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    /* Preset Bar */
+    .presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .preset-btn {
+      background: var(--bg-panel-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .preset-btn.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* Simulation Canvas Container */
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+    }
+
+    @media (max-width: 640px) {
+      .canvas-wrapper {
+        height: 360px;
+      }
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-overlay-status {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      background: rgba(6, 10, 18, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      pointer-events: none;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    /* Telemetry KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.65rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+    }
+
+    /* Controls Sliders */
+    .controls-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .control-item {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.65rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+      height: 6px;
+      border-radius: 999px;
+    }
+
+    .control-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Equations & Math Box */
+    .math-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .formula-card {
+      background: var(--bg-panel-alt);
+      border-left: 3px solid var(--accent-cyan);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .formula-title {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .formula-eq {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-amber);
+      background: rgba(0, 0, 0, 0.22);
+      padding: 0.35rem 0.5rem;
+      border-radius: 0.35rem;
+      margin: 0.25rem 0;
+      overflow-x: auto;
+    }
+
+    [data-theme="light"] .formula-eq {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .formula-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Telemetry Chart */
+    .chart-wrapper {
+      width: 100%;
+      height: 155px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      overflow: hidden;
+    }
+
+    /* Scientific References */
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .ref-list li {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.55rem 0.7rem;
+    }
+
+    .ref-list a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .ref-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* Collapsible Krebs Cycle Educational Panel */
+    details.krebs-accordion {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      box-shadow: var(--shadow-glow);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    details.krebs-accordion:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    details.krebs-accordion > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      background: var(--bg-panel-alt);
+      user-select: none;
+    }
+
+    details.krebs-accordion > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .summary-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 0.4rem;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      transition: transform 0.25s ease;
+    }
+
+    details.krebs-accordion[open] .summary-chevron {
+      transform: rotate(90deg);
+    }
+
+    .krebs-guide-body {
+      padding: 1.15rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+
+    .stoich-banner {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-emerald);
+      border-radius: 0.6rem;
+      padding: 0.8rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .stoich-eq {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.08);
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.4rem;
+      overflow-x: auto;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 820px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+    }
+
+    .step-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .step-tag.yield {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .step-enzyme {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .step-rxn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-violet);
+      background: rgba(167, 139, 250, 0.08);
+      padding: 0.28rem 0.48rem;
+      border-radius: 0.35rem;
+    }
+
+    .step-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .anaplerotic-box {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: 0.6rem;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .signature-link {
+      text-decoration: none;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 0.45rem;
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+    }
+
+    .sig-mago {
+      color: #22c55e;
+    }
+
+    .sig-spain {
+      color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-group">
+      <div class="brand-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-22 12 12)"/>
+          <path d="M5 13c2-2 4 2 6 0s4 2 6 0 3-1 3-1"/>
+        </svg>
+        <span data-i18n="appTitle">Laboratorio del Ciclo de Krebs y Cadena de Transporte de Electrones</span>
+      </div>
+      <div class="brand-motto" data-i18n="motto">«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»</div>
+    </div>
+
+    <div class="header-actions">
+      <div class="lang-group" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+      </div>
+
+      <button id="btnPause" class="btn" type="button">
+        <span id="pauseIcon">⏸</span>
+        <span data-i18n="btnPause">Pausar</span>
+      </button>
+
+      <button id="btnTheme" class="btn" type="button" aria-label="Toggle color theme">
+        <span id="themeIcon">☀️</span>
+        <span data-i18n="btnThemeLight">Modo Claro</span>
+      </button>
+
+      <a class="btn" href="https://github.com/amurlaniakea/Krebs-ETC-Bioenergetics-Lab" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span data-i18n="srcCode">Código Fuente</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left Column: Interactive Mitochondrial Canvas + Live Telemetry -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>⚡</span>
+          <span data-i18n="simTitle">Simulador Mitocondrial: Matriz, Cresta y Espacio Intermembrana</span>
+        </div>
+        <span class="badge" data-i18n="simBadge">Física Quimiosmótica en Tiempo Real</span>
+      </div>
+
+      <div class="presets-bar" role="group" aria-label="Physiological presets">
+        <button class="preset-btn active" data-preset="basal" data-i18n="presetBasal">1. Basal Fisiológico</button>
+        <button class="preset-btn" data-preset="exercise" data-i18n="presetExercise">2. Ejercicio Intenso / Alta Glucosa</button>
+        <button class="preset-btn" data-preset="hypoxia" data-i18n="presetHypoxia">3. Hipoxia (Bloqueo O₂)</button>
+        <button class="preset-btn" data-preset="uncoupler" data-i18n="presetUncoupler">4. Desacoplador DNP (Termogénesis)</button>
+        <button class="preset-btn" data-preset="cyanide" data-i18n="presetCyanide">5. Inhibición Cianuro (Complejo IV)</button>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="mitoCanvas"></canvas>
+        <div class="canvas-overlay-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText" data-i18n="statusCoupled">Acoplamiento Quimiosmótico Óptimo</span>
+        </div>
+      </div>
+
+      <!-- KPI Metrics -->
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <span class="kpi-label" data-i18n="kpiPmf">Fuerza Protón-Motriz (Δp)</span>
+          <span class="kpi-value" id="valPmf">-204.2 mV</span>
+          <span class="kpi-sub" id="subPsi">ΔΨ: -165.0 mV | ΔpH: 0.64</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label" data-i18n="kpiAtp">Síntesis de ATP (F₀F₁)</span>
+          <span class="kpi-value" id="valAtp" style="color: var(--accent-emerald);">148.5 nmol/min</span>
+          <span class="kpi-sub" id="subPo">Ratio P/O efectivo: 2.48</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label" data-i18n="kpiO2">Consumo de O₂ (Complejo IV)</span>
+          <span class="kpi-value" id="valO2" style="color: var(--accent-blue);">59.8 nmol/min</span>
+          <span class="kpi-sub" id="subPh">pH Matriz: 7.82 | EIM: 7.18</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label" data-i18n="kpiHeat">Disipación Térmica (Calor)</span>
+          <span class="kpi-value" id="valHeat" style="color: var(--accent-amber);">34.2 %</span>
+          <span class="kpi-sub" id="subDg">ΔμH⁺: -19.7 kJ/mol</span>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Sparkline Chart -->
+      <div class="card-header" style="border-bottom: none; padding-bottom: 0;">
+        <div class="card-title" style="font-size: 0.84rem;">
+          <span>📈</span>
+          <span data-i18n="chartTitle">Telemetría Dinámica: |Δp| (Cian), Tasa ATP (Verde) y Calor/Fuga H⁺ (Ámbar)</span>
+        </div>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="telemetryCanvas"></canvas>
+      </div>
+
+      <!-- Collapsible Educational Panel: Complete Guide to the Krebs Cycle (Collapsed by default) -->
+      <details class="krebs-accordion" id="krebsAccordion">
+        <summary>
+          <div class="summary-left">
+            <span class="summary-chevron">▶</span>
+            <span>🧬</span>
+            <span data-i18n="krebsGuideTitle">Guía Didáctica Completa del Ciclo de Krebs (Ciclo del Ácido Cítrico / TCA) — 8 Fases Paso a Paso</span>
+          </div>
+          <span class="badge" data-i18n="krebsGuideBadge">Desplegar Teoría</span>
+        </summary>
+        <div class="krebs-guide-body" id="krebsGuideContent">
+          <!-- Populated dynamically in ES / EN / FR -->
+        </div>
+      </details>
+    </section>
+
+    <!-- Right Column: Controls, Equations & Scientific Bibliography -->
+    <aside style="display: flex; flex-direction: column; gap: 1rem;">
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🎛️</span>
+            <span data-i18n="controlsTitle">Parámetros Bioquímicos y Biofísicos</span>
+          </div>
+          <button id="btnReset" class="btn" type="button" data-i18n="btnReset">Restablecer</button>
+        </div>
+
+        <div class="controls-list">
+          <div class="control-item">
+            <div class="control-top">
+              <label for="sliderGlucose" data-i18n="lblGlucose">Aporte Glucosa / Piruvato (Ciclo de Krebs)</label>
+              <span class="control-val" id="txtGlucose">65%</span>
+            </div>
+            <input type="range" id="sliderGlucose" min="0" max="100" value="65" />
+            <span class="control-hint" data-i18n="hintGlucose">Alimenta el ciclo TCA generando NADH (Complejo I) y FADH₂ (Complejo II).</span>
+          </div>
+
+          <div class="control-item">
+            <div class="control-top">
+              <label for="sliderOxygen" data-i18n="lblOxygen">Tensión de Oxígeno [O₂] (Aceptor Final)</label>
+              <span class="control-val" id="txtOxygen">85%</span>
+            </div>
+            <input type="range" id="sliderOxygen" min="0" max="100" value="85" />
+            <span class="control-hint" data-i18n="hintOxygen">Aceptor final en la Citocromo c oxidasa (Complejo IV): O₂ + 4e⁻ + 4H⁺ → 2H₂O.</span>
+          </div>
+
+          <div class="control-item">
+            <div class="control-top">
+              <label for="sliderAdp" data-i18n="lblAdp">Demanda Celular [ADP + Pi]</label>
+              <span class="control-val" id="txtAdp">60%</span>
+            </div>
+            <input type="range" id="sliderAdp" min="5" max="100" value="60" />
+            <span class="control-hint" data-i18n="hintAdp">Control respiratorio: mayor ADP acelera el giro de la turbina ATP sintasa.</span>
+          </div>
+
+          <div class="control-item">
+            <div class="control-top">
+              <label for="sliderDnp" data-i18n="lblDnp">Desacoplador [DNP / Termogenina UCP1]</label>
+              <span class="control-val" id="txtDnp" style="color: var(--accent-amber);">5%</span>
+            </div>
+            <input type="range" id="sliderDnp" min="0" max="100" value="5" />
+            <span class="control-hint" data-i18n="hintDnp">Ionóforo protónico: disipa el gradiente H⁺ como calor sin sintetizar ATP.</span>
+          </div>
+
+          <div class="control-item">
+            <div class="control-top">
+              <label for="sliderInhibitor" data-i18n="lblInhibitor">Inhibición Complejo IV (CN⁻ / CO)</label>
+              <span class="control-val" id="txtInhibitor" style="color: var(--accent-rose);">0%</span>
+            </div>
+            <input type="range" id="sliderInhibitor" min="0" max="100" value="0" />
+            <span class="control-hint" data-i18n="hintInhibitor">Bloquea el centro binuclear hemo a₃-CuB del Complejo IV deteniendo toda la cadena.</span>
+          </div>
+
+          <div class="control-item">
+            <div class="control-top">
+              <label for="sliderTemp" data-i18n="lblTemp">Temperatura Mitocondrial (T)</label>
+              <span class="control-val" id="txtTemp">37.0 °C (310.15 K)</span>
+            </div>
+            <input type="range" id="sliderTemp" min="20" max="42" step="0.5" value="37" />
+            <span class="control-hint" data-i18n="hintTemp">Factor térmico (2.303 RT/F) en la ecuación de Nernst y cinética enzimática.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mathematical & Physical Equations -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>📐</span>
+            <span data-i18n="mathTitle">Ecuaciones Biofísicas y Fuentes Verificables</span>
+          </div>
+        </div>
+
+        <div class="math-grid">
+          <div class="formula-card">
+            <div class="formula-title">
+              <span data-i18n="eq1Title">1. Fuerza Protón-Motriz (Mitchell, 1961)</span>
+            </div>
+            <div class="formula-eq">Δp = ΔΨ - (2.303 · R · T / F) · ΔpH</div>
+            <div class="formula-desc" data-i18n="eq1Desc">Combina el potencial eléctrico transmembrana (ΔΨ) y el gradiente químico de protones (ΔpH = pH_matriz - pH_EIM).</div>
+          </div>
+
+          <div class="formula-card" style="border-left-color: var(--accent-emerald);">
+            <div class="formula-title">
+              <span data-i18n="eq2Title">2. Cinética de Michaelis-Menten (Complejos I–IV)</span>
+            </div>
+            <div class="formula-eq">v = (V_max · [S]) / (K_m + [S]) · (1 - [I]/K_i)</div>
+            <div class="formula-desc" data-i18n="eq2Desc">Velocidad de bombeo de H⁺ (4H⁺ en CI, 4H⁺ en CIII, 2H⁺ en CIV por par e⁻) limitada por NADH, O₂ e inhibidores.</div>
+          </div>
+
+          <div class="formula-card" style="border-left-color: var(--accent-amber);">
+            <div class="formula-title">
+              <span data-i18n="eq3Title">3. Catálisis Rotatoria ATP Sintasa (Boyer, 1997)</span>
+            </div>
+            <div class="formula-eq">ω_rotor ∝ Δp · [ADP] / (K_ADP + [ADP]) ; ~2.7 H⁺ / ATP</div>
+            <div class="formula-desc" data-i18n="eq3Desc">El flujo de H⁺ a través del anillo c (8 subunidades en mamíferos) impulsa el eje γ y los 3 sitios catalíticos β.</div>
+          </div>
+        </div>
+
+        <ul class="ref-list">
+          <li>
+            <strong>Mitchell, P. (1961).</strong> Coupling of phosphorylation to electron and hydrogen transfer by a chemi-osmotic type of mechanism. <em>Nature</em>, 191, 144–148.
+            <br/><a href="https://doi.org/10.1038/191144a0" target="_blank" rel="noopener noreferrer">DOI: 10.1038/191144a0</a>
+          </li>
+          <li>
+            <strong>Boyer, P. D. (1997).</strong> The ATP synthase—a splendid molecular machine. <em>Annual Review of Biochemistry</em>, 66, 717–749.
+            <br/><a href="https://doi.org/10.1146/annurev.biochem.66.1.717" target="_blank" rel="noopener noreferrer">DOI: 10.1146/annurev.biochem.66.1.717</a>
+          </li>
+          <li>
+            <strong>Nicholls, D. G., & Ferguson, S. J. (2013).</strong> <em>Bioenergetics</em> (4th ed.). Academic Press / Elsevier.
+            <br/><a href="https://doi.org/10.1016/C2010-0-64902-9" target="_blank" rel="noopener noreferrer">DOI: 10.1016/C2010-0-64902-9</a>
+          </li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <div>
+      <span>© 2026 Pedro Sordo Martínez (<code>amurlaniakea</code>) — </span>
+      <span data-i18n="licenseText">Licencia AGPL-3.0-or-later · Cero dependencias</span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="https://github.com/amurlaniakea/Krebs-ETC-Bioenergetics-Lab" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none; font-weight: 600;">
+        GitHub: amurlaniakea/Krebs-ETC-Bioenergetics-Lab
+      </a>
+      <a class="signature-link" href="https://dev.to/magopredator" target="_blank" rel="noopener noreferrer" title="Blog técnico de MagoPredator">
+        <span class="sig-mago">MagoPredator</span>
+        <span class="sig-spain">SPAIN</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    /* SPDX-License-Identifier: AGPL-3.0-or-later */
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // 1. TRILINGUAL DICTIONARY (ES / EN / FR)
+      // =========================================================================
+      const I18N = {
+        es: {
+          appTitle: "Laboratorio del Ciclo de Krebs y Cadena de Transporte de Electrones",
+          motto: "«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»",
+          btnPause: "Pausar",
+          btnResume: "Reanudar",
+          btnThemeLight: "Modo Claro",
+          btnThemeDark: "Modo Oscuro",
+          srcCode: "Código Fuente",
+          simTitle: "Simulador Mitocondrial: Matriz, Cresta y Espacio Intermembrana",
+          simBadge: "Física Quimiosmótica en Tiempo Real",
+          presetBasal: "1. Basal Fisiológico",
+          presetExercise: "2. Ejercicio Intenso / Alta Glucosa",
+          presetHypoxia: "3. Hipoxia (Bloqueo O₂)",
+          presetUncoupler: "4. Desacoplador DNP (Termogénesis)",
+          presetCyanide: "5. Inhibición Cianuro (Complejo IV)",
+          statusCoupled: "Acoplamiento Quimiosmótico Óptimo",
+          statusHighFlux: "Alta Demanda Bioenergética (Estado 3)",
+          statusHypoxia: "Alerta: Hipoxia — Acumulación de NADH/FADH₂",
+          statusUncoupled: "Desacoplamiento DNP — Fuga de H⁺ y Termogénesis",
+          statusInhibited: "Bloqueo Complejo IV — Colapso de Δp y ATP",
+          kpiPmf: "Fuerza Protón-Motriz (Δp)",
+          kpiAtp: "Síntesis de ATP (F₀F₁)",
+          kpiO2: "Consumo de O₂ (Complejo IV)",
+          kpiHeat: "Disipación Térmica (Calor)",
+          chartTitle: "Telemetría Dinámica: |Δp| (Cian), Tasa ATP (Verde) y Calor/Fuga H⁺ (Ámbar)",
+          controlsTitle: "Parámetros Bioquímicos y Biofísicos",
+          btnReset: "Restablecer",
+          lblGlucose: "Aporte Glucosa / Piruvato (Ciclo de Krebs)",
+          hintGlucose: "Alimenta el ciclo TCA generando NADH (Complejo I) y FADH₂ (Complejo II).",
+          lblOxygen: "Tensión de Oxígeno [O₂] (Aceptor Final)",
+          hintOxygen: "Aceptor final en la Citocromo c oxidasa (Complejo IV): O₂ + 4e⁻ + 4H⁺ → 2H₂O.",
+          lblAdp: "Demanda Celular [ADP + Pi]",
+          hintAdp: "Control respiratorio: mayor ADP acelera el giro de la turbina ATP sintasa.",
+          lblDnp: "Desacoplador [DNP / Termogenina UCP1]",
+          hintDnp: "Ionóforo protónico: disipa el gradiente H⁺ como calor sin sintetizar ATP.",
+          lblInhibitor: "Inhibición Complejo IV (CN⁻ / CO)",
+          hintInhibitor: "Bloquea el centro binuclear hemo a₃-CuB del Complejo IV deteniendo toda la cadena.",
+          lblTemp: "Temperatura Mitocondrial (T)",
+          hintTemp: "Factor térmico (2.303 RT/F) en la ecuación de Nernst y cinética enzimática.",
+          mathTitle: "Ecuaciones Biofísicas y Fuentes Verificables",
+          eq1Title: "1. Fuerza Protón-Motriz (Mitchell, 1961)",
+          eq1Desc: "Combina el potencial eléctrico transmembrana (ΔΨ) y el gradiente químico de protones (ΔpH = pH_matriz - pH_EIM).",
+          eq2Title: "2. Cinética de Michaelis-Menten (Complejos I–IV)",
+          eq2Desc: "Velocidad de bombeo de H⁺ (4H⁺ en CI, 4H⁺ en CIII, 2H⁺ en CIV por par e⁻) limitada por NADH, O₂ e inhibidores.",
+          eq3Title: "3. Catálisis Rotatoria ATP Sintasa (Boyer, 1997)",
+          eq3Desc: "El flujo de H⁺ a través del anillo c (8 subunidades en mamíferos) impulsa el eje γ y los 3 sitios catalíticos β.",
+          licenseText: "Licencia AGPL-3.0-or-later · Cero dependencias",
+          canvasIMS: "ESPACIO INTERMEMBRANA (Alta [H⁺], pH ácido)",
+          canvasMembrane: "MEMBRANA MITOCONDRIAL INTERNA (Cresta lipídica)",
+          canvasMatrix: "MATRIZ MITOCONDRIAL (Ciclo de Krebs · pH alcalino)",
+          canvasKrebs: "CICLO DE KREBS (TCA)",
+          canvasTurbine: "ATP SINTASA (Turbina F₀F₁)",
+          canvasLeak: "FUGA H⁺ (DNP/UCP1)",
+          ratioLabel: "Ratio P/O efectivo:",
+          matrixPhLabel: "pH Matriz:",
+          krebsGuideTitle: "Guía Didáctica Completa del Ciclo de Krebs (Ciclo del Ácido Cítrico / TCA) — 8 Fases Paso a Paso",
+          krebsGuideBadge: "Desplegar Teoría"
+        },
+        en: {
+          appTitle: "Krebs Cycle & Electron Transport Chain Lab",
+          motto: "«Technosphere at the service of the Biosphere.» — «Peace Is The Way.»",
+          btnPause: "Pause",
+          btnResume: "Resume",
+          btnThemeLight: "Light Mode",
+          btnThemeDark: "Dark Mode",
+          srcCode: "Source Code",
+          simTitle: "Mitochondrial Simulator: Matrix, Crista & Intermembrane Space",
+          simBadge: "Real-Time Chemiosmotic Physics",
+          presetBasal: "1. Physiological Basal",
+          presetExercise: "2. Intense Exercise / High Glucose",
+          presetHypoxia: "3. Hypoxia (O₂ Depletion)",
+          presetUncoupler: "4. DNP Uncoupler (Thermogenesis)",
+          presetCyanide: "5. Cyanide Inhibition (Complex IV)",
+          statusCoupled: "Optimal Chemiosmotic Coupling",
+          statusHighFlux: "High Bioenergetic Demand (State 3)",
+          statusHypoxia: "Alert: Hypoxia — NADH/FADH₂ Accumulation",
+          statusUncoupled: "DNP Uncoupling — H⁺ Leak & Thermogenesis",
+          statusInhibited: "Complex IV Blockade — Δp & ATP Collapse",
+          kpiPmf: "Proton-Motive Force (Δp)",
+          kpiAtp: "ATP Synthesis (F₀F₁)",
+          kpiO2: "O₂ Consumption (Complex IV)",
+          kpiHeat: "Thermal Dissipation (Heat)",
+          chartTitle: "Live Telemetry: |Δp| (Cyan), ATP Rate (Green) & Heat/H⁺ Leak (Amber)",
+          controlsTitle: "Biochemical & Biophysical Parameters",
+          btnReset: "Reset",
+          lblGlucose: "Glucose / Pyruvate Supply (Krebs Cycle)",
+          hintGlucose: "Feeds the TCA cycle generating NADH (Complex I) and FADH₂ (Complex II).",
+          lblOxygen: "Oxygen Tension [O₂] (Terminal Acceptor)",
+          hintOxygen: "Terminal electron acceptor at Cytochrome c oxidase (Complex IV): O₂ + 4e⁻ + 4H⁺ → 2H₂O.",
+          lblAdp: "Cellular Demand [ADP + Pi]",
+          hintAdp: "Respiratory control: higher ADP accelerates ATP synthase rotary turbine.",
+          lblDnp: "Uncoupler [DNP / Thermogenin UCP1]",
+          hintDnp: "Protonophore: dissipates the H⁺ gradient as heat without ATP synthesis.",
+          lblInhibitor: "Complex IV Inhibition (CN⁻ / CO)",
+          hintInhibitor: "Blocks the heme a₃-CuB binuclear center of Complex IV halting the chain.",
+          lblTemp: "Mitochondrial Temperature (T)",
+          hintTemp: "Thermal factor (2.303 RT/F) in the Nernst equation and enzyme kinetics.",
+          mathTitle: "Biophysical Equations & Verifiable Sources",
+          eq1Title: "1. Proton-Motive Force (Mitchell, 1961)",
+          eq1Desc: "Combines transmembrane electrical potential (ΔΨ) and chemical proton gradient (ΔpH = pH_matrix - pH_IMS).",
+          eq2Title: "2. Michaelis-Menten Kinetics (Complexes I–IV)",
+          eq2Desc: "H⁺ pumping velocity (4H⁺ at CI, 4H⁺ at CIII, 2H⁺ at CIV per e⁻ pair) limited by NADH, O₂, and inhibitors.",
+          eq3Title: "3. ATP Synthase Rotary Catalysis (Boyer, 1997)",
+          eq3Desc: "H⁺ flux through the c-ring (8 subunits in mammals) drives the γ-stalk and 3 catalytic β-sites.",
+          licenseText: "AGPL-3.0-or-later License · Zero dependencies",
+          canvasIMS: "INTERMEMBRANE SPACE (High [H⁺], acidic pH)",
+          canvasMembrane: "INNER MITOCHONDRIAL MEMBRANE (Lipid Crista)",
+          canvasMatrix: "MITOCHONDRIAL MATRIX (Krebs Cycle · alkaline pH)",
+          canvasKrebs: "KREBS CYCLE (TCA)",
+          canvasTurbine: "ATP SYNTHASE (F₀F₁ Turbine)",
+          canvasLeak: "H⁺ LEAK (DNP/UCP1)",
+          ratioLabel: "Effective P/O ratio:",
+          matrixPhLabel: "Matrix pH:",
+          krebsGuideTitle: "Complete Didactic Guide to the Krebs Cycle (Citric Acid / TCA Cycle) — 8 Step-by-Step Phases",
+          krebsGuideBadge: "Expand Theory"
+        },
+        fr: {
+          appTitle: "Laboratoire du Cycle de Krebs et Chaîne Respiratoire",
+          motto: "« La Technosphère au service de la Biosphère. » — « La Paix Est Le Chemin. »",
+          btnPause: "Pause",
+          btnResume: "Reprendre",
+          btnThemeLight: "Mode Clair",
+          btnThemeDark: "Mode Sombre",
+          srcCode: "Code Source",
+          simTitle: "Simulateur Mitochondrial : Matrice, Crête et Espace Intermembranaire",
+          simBadge: "Physique Chimiosmotique en Temps Réel",
+          presetBasal: "1. État Basal Physiologique",
+          presetExercise: "2. Exercice Intense / Glucose Élevé",
+          presetHypoxia: "3. Hypoxie (Blocage O₂)",
+          presetUncoupler: "4. Découplant DNP (Thermogenèse)",
+          presetCyanide: "5. Inhibition Cyanure (Complexe IV)",
+          statusCoupled: "Couplage Chimiosmotique Optimal",
+          statusHighFlux: "Forte Demande Bioénergétique (État 3)",
+          statusHypoxia: "Alerte : Hypoxie — Accumulation de NADH/FADH₂",
+          statusUncoupled: "Découplage DNP — Fuite de H⁺ et Thermogenèse",
+          statusInhibited: "Blocage Complexe IV — Effondrement de Δp et ATP",
+          kpiPmf: "Force Proton-Motrice (Δp)",
+          kpiAtp: "Synthèse d'ATP (F₀F₁)",
+          kpiO2: "Consommation d'O₂ (Complexe IV)",
+          kpiHeat: "Dissipation Thermique (Chaleur)",
+          chartTitle: "Télémétrie en Direct : |Δp| (Cyan), Taux ATP (Vert) et Chaleur/Fuite H⁺ (Ambre)",
+          controlsTitle: "Paramètres Biochimiques et Biophysiques",
+          btnReset: "Réinitialiser",
+          lblGlucose: "Apport Glucose / Pyruvate (Cycle de Krebs)",
+          hintGlucose: "Alimente le cycle TCA produisant NADH (Complexe I) et FADH₂ (Complexe II).",
+          lblOxygen: "Tension en Oxygène [O₂] (Accepteur Final)",
+          hintOxygen: "Accepteur final sur la Cytochrome c oxydase (Complexe IV) : O₂ + 4e⁻ + 4H⁺ → 2H₂O.",
+          lblAdp: "Demande Cellulaire [ADP + Pi]",
+          hintAdp: "Contrôle respiratoire : plus d'ADP accélère la turbine ATP synthase.",
+          lblDnp: "Découplant [DNP / Thermogénine UCP1]",
+          hintDnp: "Protonophore : dissipe le gradient H⁺ en chaleur sans synthétiser d'ATP.",
+          lblInhibitor: "Inhibition Complexe IV (CN⁻ / CO)",
+          hintInhibitor: "Bloque le centre binucléaire hème a₃-CuB du Complexe IV arrêtant la chaîne.",
+          lblTemp: "Température Mitochondriale (T)",
+          hintTemp: "Facteur thermique (2.303 RT/F) dans l'équation de Nernst et la cinétique.",
+          mathTitle: "Équations Biophysiques et Sources Vérifiables",
+          eq1Title: "1. Force Proton-Motrice (Mitchell, 1961)",
+          eq1Desc: "Combine le potentiel électrique transmembranaire (ΔΨ) et le gradient chimique de protons (ΔpH = pH_matrice - pH_EIM).",
+          eq2Title: "2. Cinétique de Michaelis-Menten (Complexes I–IV)",
+          eq2Desc: "Vitesse de pompage H⁺ (4H⁺ CI, 4H⁺ CIII, 2H⁺ CIV par paire e⁻) limitée par NADH, O₂ et inhibiteurs.",
+          eq3Title: "3. Catalyse Rotative ATP Synthase (Boyer, 1997)",
+          eq3Desc: "Le flux de H⁺ via l'anneau c (8 sous-unités chez les mammifères) entraîne l'axe γ et les 3 sites β.",
+          licenseText: "Licence AGPL-3.0-or-later · Zéro dépendance",
+          canvasIMS: "ESPACE INTERMEMBRANAIRE (Forte [H⁺], pH acide)",
+          canvasMembrane: "MEMBRANE MITOCHONDRIALE INTERNE (Crête lipidique)",
+          canvasMatrix: "MATRICE MITOCHONDRIALE (Cycle de Krebs · pH alcalin)",
+          canvasKrebs: "CYCLE DE KREBS (TCA)",
+          canvasTurbine: "ATP SYNTHASE (Turbine F₀F₁)",
+          canvasLeak: "FUITE H⁺ (DNP/UCP1)",
+          ratioLabel: "Ratio P/O effectif :",
+          matrixPhLabel: "pH Matrice :",
+          krebsGuideTitle: "Guide Pédagogique Complet du Cycle de Krebs (Cycle de l'Acide Citrique / TCA) — 8 Étapes Détaillées",
+          krebsGuideBadge: "Afficher la Théorie"
+        }
+      };
+
+      const KREBS_GUIDE_DATA = {
+        es: {
+          overviewTitle: "Visión General, Localización y Balance Estequiométrico",
+          overviewText: "El Ciclo de Krebs (descubierto por Hans Adolf Krebs en 1937) es la ruta metabólica central anfibólica de la respiración aeróbica. Tiene lugar en la matriz mitocondrial (excepto la succinato deshidrogenasa, anclada en la membrana interna como Complejo II). Oxida completamente el grupo acetilo (2C) del Acetil-CoA procedente de glúcidos, ácidos grasos y aminoácidos hasta dos moléculas de CO₂, conservando la energía libre en coenzimas reducidas (NADH y FADH₂) que alimentan la Cadena de Transporte de Electrones.",
+          stoichLabel: "Balance neto por cada molécula de Glucosa (2 vueltas completas del ciclo):",
+          stoichFormula: "2 Acetil-CoA + 6 NAD⁺ + 2 FAD + 2 GDP/ADP + 2 Pi + 4 H₂O → 4 CO₂ + 6 NADH + 6 H⁺ + 2 FADH₂ + 2 GTP/ATP + 2 CoA-SH",
+          steps: [
+            {
+              num: "FASE 1",
+              tag: "Irreversible · Control Alostérico",
+              tagClass: "",
+              enzyme: "1. Citrato Sintasa (Condensación de Claisen)",
+              rxn: "Oxaloacetato (4C) + Acetil-CoA (2C) + H₂O → Citrato (6C) + CoA-SH",
+              desc: "Condensación irreversible altamente exergónica (ΔG°' = -32.2 kJ/mol). La hidrólisis del enlace tioéster de alta energía del Acetil-CoA impulsa el inicio del ciclo. Se inhibe alostéricamente por ATP, NADH, succinil-CoA y exceso de citrato."
+            },
+            {
+              num: "FASE 2",
+              tag: "Isomerización Reversible",
+              tagClass: "",
+              enzyme: "2. Aconitasa (Deshidratación / Rehidratación)",
+              rxn: "Citrato (6C) ⇌ [cis-Aconitato] + H₂O ⇌ D-Isocitrato (6C)",
+              desc: "Desplaza el grupo hidroxilo (-OH) terciario del citrato (difícil de oxidar) a una posición secundaria en el isocitrato mediante un centro hierro-azufre [4Fe-4S]. Es el blanco letal del fluoroacetato (fluorocitrato)."
+            },
+            {
+              num: "FASE 3",
+              tag: "+1 NADH + 1 CO₂ · Paso Limitante",
+              tagClass: "yield",
+              enzyme: "3. Isocitrato Deshidrogenasa (1.ª Descarboxilación Oxidativa)",
+              rxn: "D-Isocitrato + NAD⁺ → α-Cetoglutarato (5C) + CO₂ + NADH + H⁺",
+              desc: "Principal enzima reguladora marcapasos de todo el ciclo. Oxida el isocitrato a oxalosuccinato y libera el primer carbono como CO₂, generando el primer NADH. Activada por ADP y Ca²⁺ (señal de contracción muscular) e inhibida por ATP y NADH."
+            },
+            {
+              num: "FASE 4",
+              tag: "+1 NADH + 1 CO₂ · Irreversible",
+              tagClass: "yield",
+              enzyme: "4. Complejo α-Cetoglutarato Deshidrogenasa (2.ª Descarboxilación)",
+              rxn: "α-Cetoglutarato (5C) + NAD⁺ + CoA-SH → Succinil-CoA (4C) + CO₂ + NADH + H⁺",
+              desc: "Complejo multienzimático homólogo a la piruvato deshidrogenasa (usa TPP, lipoato, FAD, NAD⁺ y CoA). Libera el segundo CO₂, produce el segundo NADH y conserva energía en el enlace tioéster del succinil-CoA."
+            },
+            {
+              num: "FASE 5",
+              tag: "+1 GTP / ATP · Fosforilación Nivel Sustrato",
+              tagClass: "yield",
+              enzyme: "5. Succinil-CoA Sintetasa (Tiocinasa del Succinato)",
+              rxn: "Succinil-CoA (4C) + GDP (o ADP) + Pi ⇌ Succinato (4C) + GTP (o ATP) + CoA-SH",
+              desc: "Única etapa del ciclo que sintetiza directamente un nucleósido trifosfato (GTP en tejidos gluconeogénicos o ATP en músculo/cerebro) aprovechando la ruptura del enlace tioéster del succinil-CoA mediante un intermedio fosfohistidina."
+            },
+            {
+              num: "FASE 6",
+              tag: "+1 FADH₂ · Complejo II de la CTE",
+              tagClass: "yield",
+              enzyme: "6. Succinato Deshidrogenasa (Oxidación directa a Quinona)",
+              rxn: "Succinato (4C) + FAD ⇌ Fumarato (4C) + FADH₂ (→ Ubiquinol QH₂)",
+              desc: "Única enzima unida físicamente a la membrana mitocondrial interna: constituye el Complejo II de la cadena respiratoria. Oxida un enlace simple C-C a doble enlace trans, transfiriendo electrones vía FAD y centros Fe-S directamente a la Coenzima Q."
+            },
+            {
+              num: "FASE 7",
+              tag: "Hidratación Estereoespecífica",
+              tagClass: "",
+              enzyme: "7. Fumarasa (Fumarato Hidratasa)",
+              rxn: "Fumarato (4C) + H₂O ⇌ L-Malato (4C)",
+              desc: "Adiciona de manera estrictamente estereoespecífica un grupo -OH y un H⁺ en configuración trans sobre el doble enlace del fumarato para formar exclusivamente el isómero L-malato."
+            },
+            {
+              num: "FASE 8",
+              tag: "+1 NADH · Regeneración de Oxaloacetato",
+              tagClass: "yield",
+              enzyme: "8. Malato Deshidrogenasa (Cierre del Ciclo)",
+              rxn: "L-Malato (4C) + NAD⁺ ⇌ Oxaloacetato (4C) + NADH + H⁺",
+              desc: "Oxida el grupo alcohol secundario del L-malato a cetona para regenerar el oxaloacetato y producir el tercer NADH. Aunque termodinámicamente desfavorable (ΔG°' = +29.7 kJ/mol), avanza continuamente porque la Citrato Sintasa consume rápido el oxaloacetato."
+            }
+          ],
+          anapleroticTitle: "Naturaleza Anfibólica, Reacciones Anapleróticas y Rendimiento Energético Total",
+          anapleroticText: "Además de catabolizar acetilos, los intermediarios del ciclo abastecen biosíntesis (hemo desde succinil-CoA, aminoácidos desde α-cetoglutarato y oxaloacetato, gluconeogénesis desde malato). Para evitar que el ciclo se detenga por vaciamiento, la Piruvato Carboxilasa (Piruvato + CO₂ + ATP → Oxaloacetato) repone oxaloacetato (reacción anaplerótica). En la fosforilación oxidativa acoplada, cada NADH rinde ~2.5 ATP y cada FADH₂ ~1.5 ATP, sumando ~10 ATP por vuelta (~20 ATP por glucosa solo en el ciclo de Krebs)."
+        },
+        en: {
+          overviewTitle: "Overview, Localization & Stoichiometric Balance",
+          overviewText: "The Krebs Cycle (elucidated by Hans Adolf Krebs in 1937) is the central amphibolic metabolic pathway of aerobic respiration. It occurs inside the mitochondrial matrix (except succinate dehydrogenase, embedded in the inner membrane as Complex II). It completely oxidizes the 2-carbon acetyl group of Acetyl-CoA derived from carbohydrates, fatty acids, and amino acids into two CO₂ molecules, conserving free energy in reduced electron carriers (NADH and FADH₂) that drive the Electron Transport Chain.",
+          stoichLabel: "Net stoichiometry per Glucose molecule (2 full turns of the cycle):",
+          stoichFormula: "2 Acetyl-CoA + 6 NAD⁺ + 2 FAD + 2 GDP/ADP + 2 Pi + 4 H₂O → 4 CO₂ + 6 NADH + 6 H⁺ + 2 FADH₂ + 2 GTP/ATP + 2 CoA-SH",
+          steps: [
+            {
+              num: "PHASE 1",
+              tag: "Irreversible · Allosteric Control",
+              tagClass: "",
+              enzyme: "1. Citrate Synthase (Claisen Condensation)",
+              rxn: "Oxaloacetate (4C) + Acetyl-CoA (2C) + H₂O → Citrate (6C) + CoA-SH",
+              desc: "Highly exergonic irreversible condensation (ΔG°' = -32.2 kJ/mol). Hydrolysis of the high-energy thioester bond in Acetyl-CoA drives the entry into the cycle. Allosterically inhibited by ATP, NADH, succinyl-CoA, and excess citrate."
+            },
+            {
+              num: "PHASE 2",
+              tag: "Reversible Isomerization",
+              tagClass: "",
+              enzyme: "2. Aconitase (Dehydration / Rehydration)",
+              rxn: "Citrate (6C) ⇌ [cis-Aconitate] + H₂O ⇌ D-Isocitrate (6C)",
+              desc: "Relocates the tertiary hydroxyl (-OH) group of citrate (resistant to oxidation) to a secondary alcohol position in isocitrate via a [4Fe-4S] iron-sulfur cluster. Target of lethal fluoroacetate poisoning."
+            },
+            {
+              num: "PHASE 3",
+              tag: "+1 NADH + 1 CO₂ · Rate-Limiting Step",
+              tagClass: "yield",
+              enzyme: "3. Isocitrate Dehydrogenase (1st Oxidative Decarboxylation)",
+              rxn: "D-Isocitrate + NAD⁺ → α-Ketoglutarate (5C) + CO₂ + NADH + H⁺",
+              desc: "Primary pacemaker regulatory enzyme of the entire cycle. Oxidizes isocitrate to oxalosuccinate and releases the first carbon as CO₂ while generating the first NADH. Activated by ADP and Ca²⁺ (muscle contraction signal) and inhibited by ATP and NADH."
+            },
+            {
+              num: "PHASE 4",
+              tag: "+1 NADH + 1 CO₂ · Irreversible",
+              tagClass: "yield",
+              enzyme: "4. α-Ketoglutarate Dehydrogenase Complex (2nd Decarboxylation)",
+              rxn: "α-Ketoglutarate (5C) + NAD⁺ + CoA-SH → Succinyl-CoA (4C) + CO₂ + NADH + H⁺",
+              desc: "Multienzyme complex homologous to pyruvate dehydrogenase (utilizing TPP, lipoate, FAD, NAD⁺, and CoA). Releases the second CO₂, produces the second NADH, and captures energy in the thioester bond of succinyl-CoA."
+            },
+            {
+              num: "PHASE 5",
+              tag: "+1 GTP / ATP · Substrate-Level Phosphorylation",
+              tagClass: "yield",
+              enzyme: "5. Succinyl-CoA Synthetase (Succinate Thiokinase)",
+              rxn: "Succinyl-CoA (4C) + GDP (or ADP) + Pi ⇌ Succinate (4C) + GTP (or ATP) + CoA-SH",
+              desc: "The sole step in the cycle that directly synthesizes a nucleoside triphosphate (GTP in gluconeogenic tissues or ATP in muscle/brain) by coupling thioester cleavage to a phosphohistidine enzyme intermediate."
+            },
+            {
+              num: "PHASE 6",
+              tag: "+1 FADH₂ · ETC Complex II",
+              tagClass: "yield",
+              enzyme: "6. Succinate Dehydrogenase (Direct Quinone Reduction)",
+              rxn: "Succinate (4C) + FAD ⇌ Fumarate (4C) + FADH₂ (→ Ubiquinol QH₂)",
+              desc: "The only enzyme physically bound to the inner mitochondrial membrane, forming Complex II of the respiratory chain. Oxidizes a saturated C-C bond into a trans double bond, channeling electrons via FAD and Fe-S clusters straight to Coenzyme Q."
+            },
+            {
+              num: "PHASE 7",
+              tag: "Stereospecific Hydration",
+              tagClass: "",
+              enzyme: "7. Fumarase (Fumarate Hydratase)",
+              rxn: "Fumarate (4C) + H₂O ⇌ L-Malate (4C)",
+              desc: "Catalyzes a strictly stereospecific trans-addition of -OH and H⁺ across the double bond of fumarate to yield exclusively the L-malate stereoisomer."
+            },
+            {
+              num: "PHASE 8",
+              tag: "+1 NADH · Oxaloacetate Regeneration",
+              tagClass: "yield",
+              enzyme: "8. Malate Dehydrogenase (Cycle Closure)",
+              rxn: "L-Malate (4C) + NAD⁺ ⇌ Oxaloacetate (4C) + NADH + H⁺",
+              desc: "Oxidizes the secondary alcohol of L-malate into a ketone to regenerate oxaloacetate and yield the third NADH. Although thermodynamically endergonic (ΔG°' = +29.7 kJ/mol), it proceeds forward because Citrate Synthase rapidly consumes oxaloacetate."
+            }
+          ],
+          anapleroticTitle: "Amphibolic Nature, Anaplerotic Replenishment & Total ATP Yield",
+          anapleroticText: "Beyond acetyl catabolism, cycle intermediates supply biosynthesis (heme from succinyl-CoA, amino acids from α-ketoglutarate and oxaloacetate, gluconeogenesis from malate). To prevent pool depletion, Pyruvate Carboxylase (Pyruvate + CO₂ + ATP → Oxaloacetate) replenishes oxaloacetate (anaplerosis). Coupled to oxidative phosphorylation, each NADH yields ~2.5 ATP and each FADH₂ ~1.5 ATP, totaling ~10 ATP per turn (~20 ATP per glucose from the Krebs cycle alone)."
+        },
+        fr: {
+          overviewTitle: "Vue d'Ensemble, Localisation et Bilan Stœchiométrique",
+          overviewText: "Le Cycle de Krebs (élucidé par Hans Adolf Krebs en 1937) est la voie métabolique centrale amphibolique de la respiration aérobie. Il se déroule dans la matrice mitochondriale (à l'exception de la succinate déshydrogénase, ancrée dans la membrane interne sous forme de Complexe II). Il oxyde complètement le groupement acétyle (2C) de l'Acétyl-CoA issu des glucides, acides gras et acides aminés en deux molécules de CO₂, conservant l'énergie libre dans des coenzymes réduites (NADH et FADH₂) qui alimentent la chaîne respiratoire.",
+          stoichLabel: "Bilan net pour une molécule de Glucose (2 tours complets du cycle) :",
+          stoichFormula: "2 Acétyl-CoA + 6 NAD⁺ + 2 FAD + 2 GDP/ADP + 2 Pi + 4 H₂O → 4 CO₂ + 6 NADH + 6 H⁺ + 2 FADH₂ + 2 GTP/ATP + 2 CoA-SH",
+          steps: [
+            {
+              num: "ÉTAPE 1",
+              tag: "Irréversible · Contrôle Allostérique",
+              tagClass: "",
+              enzyme: "1. Citrate Synthase (Condensation de Claisen)",
+              rxn: "Oxaloacétate (4C) + Acétyl-CoA (2C) + H₂O → Citrate (6C) + CoA-SH",
+              desc: "Condensation irréversible fortement exergonique (ΔG°' = -32,2 kJ/mol). L'hydrolyse de la liaison thioester riche en énergie de l'Acétyl-CoA propulse l'entrée dans le cycle. Inhibée allostériquement par l'ATP, le NADH, le succinyl-CoA et l'excès de citrate."
+            },
+            {
+              num: "ÉTAPE 2",
+              tag: "Isomérisation Réversible",
+              tagClass: "",
+              enzyme: "2. Aconitase (Déshydratation / Réhydratation)",
+              rxn: "Citrate (6C) ⇌ [cis-Aconitate] + H₂O ⇌ D-Isocitrate (6C)",
+              desc: "Déplace le groupement hydroxyle (-OH) tertiaire du citrate (difficile à oxyder) vers une position alcool secondaire sur l'isocitrate via un centre fer-soufre [4Fe-4S]. Cible mortelle du fluoroacétate."
+            },
+            {
+              num: "ÉTAPE 3",
+              tag: "+1 NADH + 1 CO₂ · Étape Limitante",
+              tagClass: "yield",
+              enzyme: "3. Isocitrate Déshydrogénase (1re Décarboxylation Oxydative)",
+              rxn: "D-Isocitrate + NAD⁺ → α-Cétoglutarate (5C) + CO₂ + NADH + H⁺",
+              desc: "Principale enzyme régulatrice stimulatrice de tout le cycle. Oxyde l'isocitrate en oxalosuccinate et libère le premier carbone sous forme de CO₂ tout en générant le premier NADH. Activée par l'ADP et le Ca²⁺ (contraction musculaire) et inhibée par l'ATP et le NADH."
+            },
+            {
+              num: "ÉTAPE 4",
+              tag: "+1 NADH + 1 CO₂ · Irréversible",
+              tagClass: "yield",
+              enzyme: "4. Complexe α-Cétoglutarate Déshydrogénase (2e Décarboxylation)",
+              rxn: "α-Cétoglutarate (5C) + NAD⁺ + CoA-SH → Succinyl-CoA (4C) + CO₂ + NADH + H⁺",
+              desc: "Complexe multienzymatique homologue à la pyruvate déshydrogénase (utilisant TPP, lipoate, FAD, NAD⁺ et CoA). Libère le second CO₂, produit le second NADH et conserve l'énergie dans la liaison thioester du succinyl-CoA."
+            },
+            {
+              num: "ÉTAPE 5",
+              tag: "+1 GTP / ATP · Phosphorylation Niveau Substrat",
+              tagClass: "yield",
+              enzyme: "5. Succinyl-CoA Synthétase (Succinate Thiokinase)",
+              rxn: "Succinyl-CoA (4C) + GDP (ou ADP) + Pi ⇌ Succinate (4C) + GTP (ou ATP) + CoA-SH",
+              desc: "Seule étape du cycle synthétisant directement un nucléoside triphosphate (GTP dans les tissus néoglucogéniques ou ATP dans le muscle/cerveau) grâce au clivage de la liaison thioester via un intermédiaire phosphohistidine."
+            },
+            {
+              num: "ÉTAPE 6",
+              tag: "+1 FADH₂ · Complexe II de la Chaîne",
+              tagClass: "yield",
+              enzyme: "6. Succinate Déshydrogénase (Réduction directe de la Quinone)",
+              rxn: "Succinate (4C) + FAD ⇌ Fumarate (4C) + FADH₂ (→ Ubiquinol QH₂)",
+              desc: "Seule enzyme physiquement liée à la membrane mitochondriale interne, constituant le Complexe II de la chaîne respiratoire. Oxyde une liaison simple C-C en double liaison trans, transférant les électrons via le FAD et les centres Fe-S vers la Coenzyme Q."
+            },
+            {
+              num: "ÉTAPE 7",
+              tag: "Hydratation Stéréospécifique",
+              tagClass: "",
+              enzyme: "7. Fumarase (Fumarate Hydratase)",
+              rxn: "Fumarate (4C) + H₂O ⇌ L-Malate (4C)",
+              desc: "Catalyse une addition trans strictement stéréospécifique de -OH et H⁺ sur la double liaison du fumarate pour former exclusivement le stéréoisomère L-malate."
+            },
+            {
+              num: "ÉTAPE 8",
+              tag: "+1 NADH · Régénération de l'Oxaloacétate",
+              tagClass: "yield",
+              enzyme: "8. Malate Déshydrogénase (Clôture du Cycle)",
+              rxn: "L-Malate (4C) + NAD⁺ ⇌ Oxaloacétate (4C) + NADH + H⁺",
+              desc: "Oxyde l'alcool secondaire du L-malate en cétone pour régénérer l'oxaloacétate et produire le troisième NADH. Bien que thermodynamiquement défavorable (ΔG°' = +29,7 kJ/mol), la réaction progresse car la Citrate Synthase consomme rapidement l'oxaloacétate."
+            }
+          ],
+          anapleroticTitle: "Nature Amphibolique, Réactions Anaplérotiques et Rendement Énergétique",
+          anapleroticText: "Outre le catabolisme de l'acétyle, les intermédiaires du cycle alimentent les biosynthèses (hème depuis le succinyl-CoA, acides aminés depuis l'α-cétoglutarate et l'oxaloacétate, néoglucogenèse depuis le malate). Pour éviter l'épuisement du cycle, la Pyruvate Carboxylase (Pyruvate + CO₂ + ATP → Oxaloacétate) régénère l'oxaloacétate (anaplérose). Couplé à la phosphorylation oxydative, chaque NADH produit ~2,5 ATP et chaque FADH₂ ~1,5 ATP, soit ~10 ATP par tour (~20 ATP par glucose)."
+        }
+      };
+
+      function renderKrebsGuide(lang) {
+        const container = document.getElementById("krebsGuideContent");
+        if (!container) return;
+        const data = KREBS_GUIDE_DATA[lang] || KREBS_GUIDE_DATA.es;
+
+        const stepsHtml = data.steps.map((s) => `
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">${s.num}</span>
+              <span class="step-tag ${s.tagClass}">${s.tag}</span>
+            </div>
+            <div class="step-enzyme">${s.enzyme}</div>
+            <div class="step-rxn">${s.rxn}</div>
+            <div class="step-desc">${s.desc}</div>
+          </article>
+        `).join("");
+
+        container.innerHTML = `
+          <div class="stoich-banner">
+            <strong style="color: var(--text-main); font-size: 0.9rem;">${data.overviewTitle}</strong>
+            <p style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.5;">${data.overviewText}</p>
+            <span style="font-size: 0.76rem; font-weight: 700; color: var(--accent-emerald); margin-top: 0.25rem;">${data.stoichLabel}</span>
+            <div class="stoich-eq">${data.stoichFormula}</div>
+          </div>
+          <div class="steps-grid">
+            ${stepsHtml}
+          </div>
+          <div class="anaplerotic-box">
+            <strong style="color: var(--accent-cyan); display: block; margin-bottom: 0.25rem;">${data.anapleroticTitle}</strong>
+            <span>${data.anapleroticText}</span>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // 2. BIOPHYSICAL & BIOCHEMICAL SIMULATION STATE
+      // =========================================================================
+      const CONSTANTS = {
+        R: 8.314462618, // J/(mol·K)
+        F: 96485.33212, // C/mol
+        LN10: 2.302585093
+      };
+
+      const state = {
+        lang: "es",
+        theme: "dark",
+        paused: false,
+        preset: "basal",
+        // User parameters
+        glucose: 0.65,
+        oxygen: 0.85,
+        adp: 0.60,
+        dnp: 0.05,
+        inhibitor: 0.00,
+        tempC: 37.0,
+        // Dynamic integrated variables
+        nadhPool: 0.65,
+        fadh2Pool: 0.55,
+        protonGradient: 0.78, // Normalized [0..1]
+        deltaPsi: -165.0,     // mV
+        deltaPh: 0.64,        // pH_matrix - pH_IMS
+        pmf: -204.2,          // mV
+        deltaMuH: -19.7,      // kJ/mol
+        phMatrix: 7.82,
+        phIMS: 7.18,
+        etcFlux: 0.60,        // Normalized electron transport rate
+        atpRate: 148.5,       // nmol ATP / min / mg protein
+        o2Rate: 59.8,         // nmol O2 / min / mg protein
+        heatFraction: 34.2,   // % energy dissipated as heat
+        poRatio: 2.48,
+        // Visual animation phase accumulators
+        krebsAngle: 0,
+        turbineAngle: 0,
+        electronPhase: 0,
+        // Particle pools
+        protonsIMS: [],
+        protonsMatrix: [],
+        pumpingProtons: [],
+        returningProtons: [],
+        leakProtons: [],
+        atpParticles: [],
+        telemetryHistory: []
+      };
+
+      const PRESETS = {
+        basal: { glucose: 65, oxygen: 85, adp: 60, dnp: 5, inhibitor: 0, tempC: 37.0 },
+        exercise: { glucose: 95, oxygen: 95, adp: 95, dnp: 8, inhibitor: 0, tempC: 38.2 },
+        hypoxia: { glucose: 80, oxygen: 6, adp: 85, dnp: 5, inhibitor: 0, tempC: 37.0 },
+        uncoupler: { glucose: 90, oxygen: 95, adp: 70, dnp: 85, inhibitor: 0, tempC: 39.5 },
+        cyanide: { glucose: 70, oxygen: 90, adp: 75, dnp: 5, inhibitor: 92, tempC: 36.5 }
+      };
+
+      // =========================================================================
+      // 3. PHYSICS & MICHAELIS-MENTEN BIOENERGETICS ENGINE
+      // =========================================================================
+      function stepBioenergetics(dt) {
+        const T_K = state.tempC + 273.15;
+        const thermalVoltage_mV = (CONSTANTS.LN10 * CONSTANTS.R * T_K / CONSTANTS.F) * 1000; // ~61.54 mV at 37°C
+
+        // 1. Krebs Cycle (TCA) Michaelis-Menten production of NADH & FADH2
+        const kmGlucose = 0.22;
+        const vKrebs = (state.glucose / (kmGlucose + state.glucose)) * (1 - 0.55 * state.nadhPool);
+        const nadhInput = vKrebs * 1.45;
+
+        // 2. Electron Transport Chain (Complexes I-IV) kinetics
+        // Back-pressure from high proton-motive force (Respiratory Control)
+        const backPressure = Math.max(0.15, 1.25 - 0.85 * state.protonGradient);
+        const mmNadh = state.nadhPool / (0.18 + state.nadhPool);
+        const mmOxygen = state.oxygen / (0.12 + state.oxygen);
+        const inhibFactor = Math.max(0.0, 1.0 - 0.96 * state.inhibitor);
+
+        const targetEtcFlux = mmNadh * mmOxygen * inhibFactor * backPressure * 1.65;
+        state.etcFlux += (targetEtcFlux - state.etcFlux) * Math.min(1, dt * 5.0);
+
+        // Update NADH & FADH2 pools
+        state.nadhPool += (nadhInput - state.etcFlux * 1.15) * dt * 1.8;
+        state.nadhPool = Math.max(0.05, Math.min(0.98, state.nadhPool));
+        state.fadh2Pool = Math.max(0.05, Math.min(0.95, state.nadhPool * 0.85));
+
+        // 3. Proton Pumping vs Consumption (ATP Synthase + DNP Uncoupler Leak)
+        const protonPumped = state.etcFlux * 1.25;
+        const mmAdp = state.adp / (0.20 + state.adp);
+        const driveForce = Math.max(0, state.protonGradient - 0.18);
+        const atpSynthaseFlux = driveForce * mmAdp * 1.35;
+        const basalLeak = 0.08 * state.protonGradient;
+        const dnpLeakFlux = (state.dnp * 1.55 + 0.08) * state.protonGradient;
+
+        const dGradient = (protonPumped - atpSynthaseFlux - dnpLeakFlux) * dt * 1.4;
+        state.protonGradient = Math.max(0.04, Math.min(1.0, state.protonGradient + dGradient));
+
+        // 4. Nernst & Mitchell Proton-Motive Force Equations
+        state.deltaPsi = -212.0 * state.protonGradient; // mV (up to -212 mV)
+        state.deltaPh = 0.82 * state.protonGradient;    // pH_matrix - pH_IMS
+        state.phMatrix = 7.40 + 0.54 * state.protonGradient;
+        state.phIMS = state.phMatrix - state.deltaPh;
+
+        // Δp = ΔΨ - (2.303 RT / F) * ΔpH
+        state.pmf = state.deltaPsi - thermalVoltage_mV * state.deltaPh;
+        // Δμ_H+ in kJ/mol = F * Δp (in Volts) / 1000
+        state.deltaMuH = (CONSTANTS.F * (state.pmf / 1000)) / 1000;
+
+        // 5. Macroscopic Physiological Rates
+        state.o2Rate = state.etcFlux * 98.0; // nmol O2/min/mg
+        state.atpRate = atpSynthaseFlux * 245.0; // nmol ATP/min/mg
+        state.poRatio = state.o2Rate > 1.5 ? Math.min(2.75, state.atpRate / (2 * state.o2Rate)) : 0.0;
+
+        const totalDissipation = atpSynthaseFlux + dnpLeakFlux + 0.001;
+        const coupledEfficiency = (atpSynthaseFlux / totalDissipation) * 0.68; // Max ~68% thermodynamic efficiency
+        state.heatFraction = Math.min(99.5, Math.max(28.0, (1.0 - coupledEfficiency) * 100));
+
+        // 6. Advance mechanical phases
+        state.krebsAngle = (state.krebsAngle + dt * (0.4 + vKrebs * 2.4)) % (Math.PI * 2);
+        state.turbineAngle = (state.turbineAngle + dt * (0.2 + atpSynthaseFlux * 7.5)) % (Math.PI * 2);
+        state.electronPhase = (state.electronPhase + dt * (0.3 + state.etcFlux * 3.8)) % 1.0;
+
+        // Record telemetry sample periodically
+        if (Math.random() < dt * 8) {
+          state.telemetryHistory.push({
+            pmfAbs: Math.min(260, Math.abs(state.pmf)),
+            atp: Math.min(260, state.atpRate),
+            heat: state.heatFraction * 2.4
+          });
+          if (state.telemetryHistory.length > 140) {
+            state.telemetryHistory.shift();
+          }
+        }
+      }
+
+      // =========================================================================
+      // 4. PARTICLE SYSTEM INITIALIZATION & UPDATE
+      // =========================================================================
+      function initParticles() {
+        state.protonsIMS = [];
+        state.protonsMatrix = [];
+        for (let i = 0; i < 65; i++) {
+          state.protonsIMS.push({
+            rx: Math.random(),
+            ry: Math.random(),
+            vx: (Math.random() - 0.5) * 0.14,
+            vy: (Math.random() - 0.5) * 0.14
+          });
+        }
+        for (let i = 0; i < 32; i++) {
+          state.protonsMatrix.push({
+            rx: Math.random(),
+            ry: Math.random(),
+            vx: (Math.random() - 0.5) * 0.12,
+            vy: (Math.random() - 0.5) * 0.12
+          });
+        }
+      }
+
+      function updateParticles(dt) {
+        // Drift IMS protons
+        const speedBoost = 0.6 + state.protonGradient * 1.4;
+        for (const p of state.protonsIMS) {
+          p.rx += p.vx * dt * speedBoost;
+          p.ry += p.vy * dt * speedBoost;
+          if (p.rx < 0.02 || p.rx > 0.98) p.vx *= -1;
+          if (p.ry < 0.08 || p.ry > 0.92) p.vy *= -1;
+        }
+        // Drift Matrix protons
+        for (const p of state.protonsMatrix) {
+          p.rx += p.vx * dt;
+          p.ry += p.vy * dt;
+          if (p.rx < 0.02 || p.rx > 0.98) p.vx *= -1;
+          if (p.ry < 0.08 || p.ry > 0.92) p.vy *= -1;
+        }
+
+        // Spawn pumping H+ across Complexes I, III, IV
+        if (state.etcFlux > 0.05 && Math.random() < dt * state.etcFlux * 16) {
+          const complexes = [0.35, 0.56, 0.72];
+          const chosenX = complexes[Math.floor(Math.random() * complexes.length)];
+          state.pumpingProtons.push({ xNorm: chosenX + (Math.random() - 0.5) * 0.02, progress: 0 });
+        }
+
+        // Spawn returning H+ through ATP Synthase (xNorm ~ 0.88)
+        const atpNorm = state.atpRate / 245.0;
+        if (atpNorm > 0.04 && Math.random() < dt * atpNorm * 18) {
+          state.returningProtons.push({ progress: 0 });
+        }
+
+        // Spawn leak H+ through DNP channels
+        if (state.dnp > 0.08 && state.protonGradient > 0.1 && Math.random() < dt * state.dnp * state.protonGradient * 22) {
+          const leakCols = [0.45, 0.64, 0.79];
+          const lx = leakCols[Math.floor(Math.random() * leakCols.length)];
+          state.leakProtons.push({ xNorm: lx, progress: 0 });
+        }
+
+        // Advance active transit particles
+        for (let i = state.pumpingProtons.length - 1; i >= 0; i--) {
+          state.pumpingProtons[i].progress += dt * (0.8 + state.etcFlux * 1.5);
+          if (state.pumpingProtons[i].progress >= 1) state.pumpingProtons.splice(i, 1);
+        }
+
+        for (let i = state.returningProtons.length - 1; i >= 0; i--) {
+          state.returningProtons[i].progress += dt * (0.7 + atpNorm * 1.8);
+          if (state.returningProtons[i].progress >= 1) {
+            state.returningProtons.splice(i, 1);
+            // Emit synthesized ATP molecule from F1 head
+            state.atpParticles.push({
+              xOff: (Math.random() - 0.5) * 20,
+              yOff: 0,
+              alpha: 1.0
+            });
+          }
+        }
+
+        for (let i = state.leakProtons.length - 1; i >= 0; i--) {
+          state.leakProtons[i].progress += dt * (1.1 + state.dnp * 1.6);
+          if (state.leakProtons[i].progress >= 1) state.leakProtons.splice(i, 1);
+        }
+
+        for (let i = state.atpParticles.length - 1; i >= 0; i--) {
+          const a = state.atpParticles[i];
+          a.yOff += dt * 36;
+          a.xOff += Math.sin(a.yOff * 0.1) * dt * 14;
+          a.alpha -= dt * 0.65;
+          if (a.alpha <= 0) state.atpParticles.splice(i, 1);
+        }
+      }
+
+      // =========================================================================
+      // 5. HIGH-DPI 2D CANVAS RENDERING
+      // =========================================================================
+      const mitoCanvas = document.getElementById("mitoCanvas");
+      const mitoCtx = mitoCanvas.getContext("2d");
+      const teleCanvas = document.getElementById("telemetryCanvas");
+      const teleCtx = teleCanvas.getContext("2d");
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        [mitoCanvas, teleCanvas].forEach((cvs) => {
+          const rect = cvs.parentElement.getBoundingClientRect();
+          cvs.width = Math.max(1, Math.floor(rect.width * dpr));
+          cvs.height = Math.max(1, Math.floor(rect.height * dpr));
+          const ctx = cvs.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+      }
+
+      function renderMitoCanvas() {
+        const rect = mitoCanvas.parentElement.getBoundingClientRect();
+        const W = rect.width;
+        const H = rect.height;
+        const isDark = state.theme === "dark";
+        const dict = I18N[state.lang];
+
+        mitoCtx.clearRect(0, 0, W, H);
+
+        // Layout bands
+        const imsTop = 0;
+        const imsH = H * 0.27;
+        const memTop = imsH;
+        const memH = H * 0.17;
+        const matTop = memTop + memH;
+        const matH = H - matTop;
+
+        // 1. Intermembrane Space (IMS) background glow proportional to [H+]
+        const imsGrad = mitoCtx.createLinearGradient(0, imsTop, 0, memTop);
+        const protonIntensity = 0.08 + state.protonGradient * 0.25;
+        imsGrad.addColorStop(0, isDark ? "#060b16" : "#dbeafe");
+        imsGrad.addColorStop(1, `rgba(244, 63, 94, ${protonIntensity.toFixed(2)})`);
+        mitoCtx.fillStyle = imsGrad;
+        mitoCtx.fillRect(0, imsTop, W, imsH);
+
+        // 2. Matrix background (with subtle warm glow when DNP uncoupler generates heat)
+        const heatGlow = (state.dnp * state.protonGradient) * 0.24;
+        const matGrad = mitoCtx.createLinearGradient(0, matTop, 0, H);
+        matGrad.addColorStop(0, `rgba(245, 158, 11, ${heatGlow.toFixed(2)})`);
+        matGrad.addColorStop(1, isDark ? "#081120" : "#e2e8f0");
+        mitoCtx.fillStyle = matGrad;
+        mitoCtx.fillRect(0, matTop, W, matH);
+
+        // Compartment Labels
+        mitoCtx.font = "700 11px system-ui, sans-serif";
+        mitoCtx.fillStyle = isDark ? "rgba(226, 232, 240, 0.72)" : "rgba(15, 23, 42, 0.78)";
+        mitoCtx.fillText(dict.canvasIMS, 12, 20);
+        mitoCtx.fillText(dict.canvasMatrix, 12, H - 12);
+
+        // 3. Phospholipid Bilayer (Inner Mitochondrial Membrane)
+        mitoCtx.fillStyle = isDark ? "rgba(30, 41, 59, 0.65)" : "rgba(148, 163, 184, 0.45)";
+        mitoCtx.fillRect(0, memTop, W, memH);
+
+        const headRadius = 4.2;
+        const step = 11;
+        for (let x = 6; x < W; x += step) {
+          // Lipid tails
+          mitoCtx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.24)" : "rgba(71, 85, 105, 0.3)";
+          mitoCtx.lineWidth = 1.2;
+          mitoCtx.beginPath();
+          mitoCtx.moveTo(x - 1.5, memTop + headRadius);
+          mitoCtx.lineTo(x - 1.5, memTop + memH - headRadius);
+          mitoCtx.moveTo(x + 1.5, memTop + headRadius);
+          mitoCtx.lineTo(x + 1.5, memTop + memH - headRadius);
+          mitoCtx.stroke();
+
+          // Polar heads
+          mitoCtx.fillStyle = isDark ? "#38bdf8" : "#0284c7";
+          mitoCtx.beginPath();
+          mitoCtx.arc(x, memTop + headRadius, headRadius, 0, Math.PI * 2);
+          mitoCtx.arc(x, memTop + memH - headRadius, headRadius, 0, Math.PI * 2);
+          mitoCtx.fill();
+        }
+
+        // 4. IMS & Matrix H+ Protons
+        const visibleImsCount = Math.floor(10 + state.protonGradient * (state.protonsIMS.length - 10));
+        for (let i = 0; i < visibleImsCount; i++) {
+          const p = state.protonsIMS[i];
+          drawProton(p.rx * W, imsTop + p.ry * imsH, "#fb7185");
+        }
+        for (let i = 0; i < state.protonsMatrix.length; i++) {
+          const p = state.protonsMatrix[i];
+          drawProton(p.rx * W, matTop + p.ry * matH, "rgba(251, 113, 133, 0.55)");
+        }
+
+        // 5. Krebs Cycle (TCA) Wheel in the Matrix (Left side)
+        const kCx = Math.min(W * 0.16, 135);
+        const kCy = matTop + matH * 0.52;
+        const kR = Math.min(matH * 0.34, W * 0.11, 68);
+
+        mitoCtx.strokeStyle = isDark ? "rgba(34, 211, 238, 0.35)" : "rgba(2, 132, 199, 0.45)";
+        mitoCtx.lineWidth = 3;
+        mitoCtx.beginPath();
+        mitoCtx.arc(kCx, kCy, kR, 0, Math.PI * 2);
+        mitoCtx.stroke();
+
+        // 8 TCA intermediates rotating
+        const tcaLabels = ["Cit", "Iso", "α-KG", "Suc-CoA", "Suc", "Fum", "Mal", "OAA"];
+        for (let i = 0; i < 8; i++) {
+          const ang = state.krebsAngle + (i * Math.PI * 2) / 8;
+          const nx = kCx + Math.cos(ang) * kR;
+          const ny = kCy + Math.sin(ang) * kR;
+          mitoCtx.fillStyle = i % 2 === 0 ? "#22d3ee" : "#10b981";
+          mitoCtx.beginPath();
+          mitoCtx.arc(nx, ny, 4.5, 0, Math.PI * 2);
+          mitoCtx.fill();
+
+          if (W > 560) {
+            mitoCtx.font = "600 9px monospace";
+            mitoCtx.fillStyle = isDark ? "#cbd5e1" : "#1e293b";
+            mitoCtx.fillText(tcaLabels[i], nx + 6, ny + 3);
+          }
+        }
+
+        mitoCtx.font = "700 10px monospace";
+        mitoCtx.fillStyle = isDark ? "#22d3ee" : "#0369a1";
+        mitoCtx.textAlign = "center";
+        mitoCtx.fillText("TCA / KREBS", kCx, kCy + 3);
+        mitoCtx.textAlign = "left";
+
+        // NADH / FADH2 electron carrier beam from Krebs to Complex I & II
+        const c1X = W * 0.35;
+        const c2X = W * 0.46;
+        const c3X = W * 0.56;
+        const c4X = W * 0.72;
+        const atpX = W * 0.88;
+
+        if (state.nadhPool > 0.08) {
+          mitoCtx.strokeStyle = `rgba(34, 211, 238, ${0.25 + state.nadhPool * 0.65})`;
+          mitoCtx.lineWidth = 2 + state.nadhPool * 2.5;
+          mitoCtx.setLineDash([5, 5]);
+          mitoCtx.beginPath();
+          mitoCtx.moveTo(kCx + kR, kCy - 10);
+          mitoCtx.quadraticCurveTo((kCx + c1X) * 0.5, matTop + 35, c1X, memTop + memH + 10);
+          mitoCtx.stroke();
+          mitoCtx.setLineDash([]);
+
+          mitoCtx.font = "700 10px monospace";
+          mitoCtx.fillStyle = "#22d3ee";
+          mitoCtx.fillText(`NADH (${Math.round(state.nadhPool * 100)}%)`, kCx + kR + 6, matTop + 26);
+        }
+
+        // 6. Electron Transport Chain Protein Complexes (I, II, III, IV)
+        drawComplex(c1X, memTop - 10, 34, memH + 20, "#3b82f6", "I", "4H⁺");
+        drawComplex(c2X, memTop + 8, 28, memH + 6, "#6366f1", "II", "FADH₂");
+        drawComplex(c3X, memTop - 10, 34, memH + 20, "#8b5cf6", "III", "4H⁺");
+        drawComplex(c4X, memTop - 10, 38, memH + 20, state.inhibitor > 0.5 ? "#f43f5e" : "#ec4899", "IV", "2H⁺");
+
+        // Electron transfer pathway (I -> III -> IV)
+        const eY = memTop + memH * 0.5;
+        mitoCtx.strokeStyle = "rgba(250, 204, 21, 0.35)";
+        mitoCtx.lineWidth = 2.5;
+        mitoCtx.beginPath();
+        mitoCtx.moveTo(c1X, eY);
+        mitoCtx.lineTo(c3X, eY);
+        mitoCtx.lineTo(c4X, eY);
+        mitoCtx.stroke();
+
+        // Animated electron packets hopping along ETC
+        if (state.etcFlux > 0.04) {
+          for (let k = 0; k < 3; k++) {
+            const ph = (state.electronPhase + k / 3) % 1;
+            const ex = c1X + ph * (c4X - c1X);
+            mitoCtx.fillStyle = "#facc15";
+            mitoCtx.shadowColor = "#facc15";
+            mitoCtx.shadowBlur = 10;
+            mitoCtx.beginPath();
+            mitoCtx.arc(ex, eY + Math.sin(ph * Math.PI * 6) * 5, 4.2, 0, Math.PI * 2);
+            mitoCtx.fill();
+            mitoCtx.shadowBlur = 0;
+          }
+        }
+
+        // O2 -> H2O reduction indicator under Complex IV
+        mitoCtx.font = "700 10px monospace";
+        mitoCtx.textAlign = "center";
+        mitoCtx.fillStyle = state.oxygen < 0.2 ? "#f43f5e" : "#38bdf8";
+        mitoCtx.fillText(`O₂ (${Math.round(state.oxygen * 100)}%) → H₂O`, c4X, memTop + memH + 26);
+
+        // 7. DNP Uncoupler Proton Leak Channels (if active)
+        if (state.dnp > 0.12) {
+          const leakCols = [0.45, 0.64, 0.79];
+          for (const lxNorm of leakCols) {
+            const lx = lxNorm * W;
+            mitoCtx.fillStyle = `rgba(245, 158, 11, ${0.25 + state.dnp * 0.65})`;
+            mitoCtx.fillRect(lx - 5, memTop - 2, 10, memH + 4);
+          }
+          mitoCtx.fillStyle = "#f59e0b";
+          mitoCtx.fillText(dict.canvasLeak, W * 0.64, memTop - 16);
+        }
+
+        // 8. ATP Synthase F0F1 Molecular Hydraulic Turbine (Right side)
+        drawAtpSynthase(atpX, memTop, memH, dict.canvasTurbine, isDark);
+
+        // 9. Active Transmembrane Protons (Pumped, Returning via ATP Synthase, Leaking via DNP)
+        for (const p of state.pumpingProtons) {
+          const py = (memTop + memH + 14) - p.progress * (memH + 34);
+          drawProton(p.xNorm * W, py, "#34d399");
+        }
+        for (const p of state.returningProtons) {
+          const py = (memTop - 18) + p.progress * (memH + 46);
+          drawProton(atpX, py, "#fb7185");
+        }
+        for (const p of state.leakProtons) {
+          const py = (memTop - 12) + p.progress * (memH + 26);
+          drawProton(p.xNorm * W, py, "#f59e0b");
+        }
+
+        // 10. Floating Newly Synthesized ATP Molecules
+        for (const a of state.atpParticles) {
+          const ax = atpX + a.xOff;
+          const ay = memTop + memH + 44 + a.yOff;
+          mitoCtx.save();
+          mitoCtx.globalAlpha = Math.max(0, a.alpha);
+          mitoCtx.fillStyle = "#10b981";
+          mitoCtx.beginPath();
+          mitoCtx.roundRect(ax - 16, ay - 9, 32, 18, 6);
+          mitoCtx.fill();
+          mitoCtx.fillStyle = "#04101d";
+          mitoCtx.font = "800 9px monospace";
+          mitoCtx.textAlign = "center";
+          mitoCtx.fillText("ATP", ax, ay + 3);
+          mitoCtx.restore();
+        }
+
+        mitoCtx.textAlign = "left";
+      }
+
+      function drawComplex(cx, top, width, height, color, label, subLabel) {
+        mitoCtx.save();
+        mitoCtx.fillStyle = color;
+        mitoCtx.shadowColor = color;
+        mitoCtx.shadowBlur = 12;
+        mitoCtx.beginPath();
+        mitoCtx.roundRect(cx - width / 2, top, width, height, 8);
+        mitoCtx.fill();
+        mitoCtx.shadowBlur = 0;
+
+        mitoCtx.fillStyle = "#ffffff";
+        mitoCtx.font = "800 12px monospace";
+        mitoCtx.textAlign = "center";
+        mitoCtx.fillText(label, cx, top + height * 0.52);
+
+        mitoCtx.font = "600 9px monospace";
+        mitoCtx.fillStyle = "rgba(255,255,255,0.88)";
+        mitoCtx.fillText(subLabel, cx, top + height - 6);
+        mitoCtx.restore();
+      }
+
+      function drawAtpSynthase(cx, memTop, memH, label, isDark) {
+        mitoCtx.save();
+        // F0 membrane rotor ring
+        mitoCtx.fillStyle = "#059669";
+        mitoCtx.beginPath();
+        mitoCtx.roundRect(cx - 18, memTop - 4, 36, memH + 8, 6);
+        mitoCtx.fill();
+
+        // Central gamma stalk
+        const stalkTop = memTop + memH + 4;
+        const stalkH = 22;
+        mitoCtx.fillStyle = "#34d399";
+        mitoCtx.fillRect(cx - 4, stalkTop, 8, stalkH);
+
+        // Rotating F1 catalytic head (3 alpha-beta dimers spinning with turbineAngle)
+        const headCy = stalkTop + stalkH + 14;
+        const headR = 20;
+        for (let i = 0; i < 6; i++) {
+          const ang = state.turbineAngle + (i * Math.PI) / 3;
+          const lx = cx + Math.cos(ang) * 11;
+          const ly = headCy + Math.sin(ang) * 11;
+          mitoCtx.fillStyle = i % 2 === 0 ? "#10b981" : "#22d3ee";
+          mitoCtx.beginPath();
+          mitoCtx.arc(lx, ly, 8.5, 0, Math.PI * 2);
+          mitoCtx.fill();
+        }
+
+        // Core hub
+        mitoCtx.fillStyle = isDark ? "#060a12" : "#ffffff";
+        mitoCtx.beginPath();
+        mitoCtx.arc(cx, headCy, 5, 0, Math.PI * 2);
+        mitoCtx.fill();
+
+        mitoCtx.font = "700 10px monospace";
+        mitoCtx.textAlign = "center";
+        mitoCtx.fillStyle = isDark ? "#34d399" : "#047857";
+        mitoCtx.fillText(label, cx, memTop - 12);
+        mitoCtx.restore();
+      }
+
+      function drawProton(x, y, color) {
+        mitoCtx.fillStyle = color;
+        mitoCtx.beginPath();
+        mitoCtx.arc(x, y, 3.3, 0, Math.PI * 2);
+        mitoCtx.fill();
+      }
+
+      function renderTelemetryChart() {
+        const rect = teleCanvas.parentElement.getBoundingClientRect();
+        const W = rect.width;
+        const H = rect.height;
+        const isDark = state.theme === "dark";
+
+        teleCtx.clearRect(0, 0, W, H);
+
+        // Grid lines
+        teleCtx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.12)" : "rgba(15, 23, 42, 0.1)";
+        teleCtx.lineWidth = 1;
+        for (let r = 1; r <= 3; r++) {
+          const gy = (H / 4) * r;
+          teleCtx.beginPath();
+          teleCtx.moveTo(0, gy);
+          teleCtx.lineTo(W, gy);
+          teleCtx.stroke();
+        }
+
+        const hist = state.telemetryHistory;
+        if (hist.length < 2) return;
+
+        const plotTrace = (key, color) => {
+          teleCtx.strokeStyle = color;
+          teleCtx.lineWidth = 2.2;
+          teleCtx.beginPath();
+          for (let i = 0; i < hist.length; i++) {
+            const x = (i / Math.max(1, hist.length - 1)) * (W - 16) + 8;
+            const norm = Math.min(1, Math.max(0, hist[i][key] / 260));
+            const y = H - 10 - norm * (H - 22);
+            if (i === 0) teleCtx.moveTo(x, y);
+            else teleCtx.lineTo(x, y);
+          }
+          teleCtx.stroke();
+        };
+
+        plotTrace("pmfAbs", "#22d3ee");
+        plotTrace("atp", "#10b981");
+        plotTrace("heat", "#f59e0b");
+      }
+
+      // =========================================================================
+      // 6. DOM & UI SYNCHRONIZATION
+      // =========================================================================
+      function updateUIReadouts() {
+        const dict = I18N[state.lang];
+        const T_K = (state.tempC + 273.15).toFixed(2);
+
+        document.getElementById("valPmf").textContent = `${state.pmf.toFixed(1)} mV`;
+        document.getElementById("subPsi").textContent = `ΔΨ: ${state.deltaPsi.toFixed(1)} mV | ΔpH: ${state.deltaPh.toFixed(2)}`;
+
+        document.getElementById("valAtp").textContent = `${state.atpRate.toFixed(1)} nmol/min`;
+        document.getElementById("subPo").textContent = `${dict.ratioLabel} ${state.poRatio.toFixed(2)}`;
+
+        document.getElementById("valO2").textContent = `${state.o2Rate.toFixed(1)} nmol/min`;
+        document.getElementById("subPh").textContent = `${dict.matrixPhLabel} ${state.phMatrix.toFixed(2)} | EIM: ${state.phIMS.toFixed(2)}`;
+
+        document.getElementById("valHeat").textContent = `${state.heatFraction.toFixed(1)} %`;
+        document.getElementById("subDg").textContent = `ΔμH⁺: ${state.deltaMuH.toFixed(1)} kJ/mol`;
+
+        document.getElementById("txtGlucose").textContent = `${Math.round(state.glucose * 100)}%`;
+        document.getElementById("txtOxygen").textContent = `${Math.round(state.oxygen * 100)}%`;
+        document.getElementById("txtAdp").textContent = `${Math.round(state.adp * 100)}%`;
+        document.getElementById("txtDnp").textContent = `${Math.round(state.dnp * 100)}%`;
+        document.getElementById("txtInhibitor").textContent = `${Math.round(state.inhibitor * 100)}%`;
+        document.getElementById("txtTemp").textContent = `${state.tempC.toFixed(1)} °C (${T_K} K)`;
+
+        // Physiological status badge
+        const statusDot = document.getElementById("statusDot");
+        const statusText = document.getElementById("statusText");
+        let statusKey = "statusCoupled";
+        let dotColor = "#10b981";
+
+        if (state.inhibitor > 0.45) {
+          statusKey = "statusInhibited";
+          dotColor = "#f43f5e";
+        } else if (state.oxygen < 0.22) {
+          statusKey = "statusHypoxia";
+          dotColor = "#f43f5e";
+        } else if (state.dnp > 0.35) {
+          statusKey = "statusUncoupled";
+          dotColor = "#f59e0b";
+        } else if (state.adp > 0.78 && state.glucose > 0.75) {
+          statusKey = "statusHighFlux";
+          dotColor = "#22d3ee";
+        }
+
+        statusDot.style.background = dotColor;
+        statusDot.style.boxShadow = `0 0 8px ${dotColor}`;
+        statusText.textContent = dict[statusKey];
+      }
+
+      function applyLanguage(lang) {
+        if (!I18N[lang]) return;
+        state.lang = lang;
+        document.documentElement.lang = lang;
+        const dict = I18N[lang];
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+
+        const pauseSpan = document.querySelector("#btnPause span[data-i18n]");
+        if (pauseSpan) {
+          pauseSpan.textContent = state.paused ? dict.btnResume : dict.btnPause;
+        }
+
+        const themeSpan = document.querySelector("#btnTheme span[data-i18n]");
+        if (themeSpan) {
+          themeSpan.textContent = state.theme === "dark" ? dict.btnThemeLight : dict.btnThemeDark;
+        }
+
+        renderKrebsGuide(lang);
+        updateUIReadouts();
+      }
+
+      function applyPreset(presetName) {
+        const p = PRESETS[presetName];
+        if (!p) return;
+        state.preset = presetName;
+
+        document.getElementById("sliderGlucose").value = p.glucose;
+        document.getElementById("sliderOxygen").value = p.oxygen;
+        document.getElementById("sliderAdp").value = p.adp;
+        document.getElementById("sliderDnp").value = p.dnp;
+        document.getElementById("sliderInhibitor").value = p.inhibitor;
+        document.getElementById("sliderTemp").value = p.tempC;
+
+        state.glucose = p.glucose / 100;
+        state.oxygen = p.oxygen / 100;
+        state.adp = p.adp / 100;
+        state.dnp = p.dnp / 100;
+        state.inhibitor = p.inhibitor / 100;
+        state.tempC = p.tempC;
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-preset") === presetName);
+        });
+      }
+
+      // =========================================================================
+      // 7. EVENT LISTENERS & MAIN ANIMATION LOOP
+      // =========================================================================
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyPreset(btn.getAttribute("data-preset")));
+      });
+
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
+        applyLanguage(state.lang);
+      });
+
+      document.getElementById("btnPause").addEventListener("click", () => {
+        state.paused = !state.paused;
+        document.getElementById("pauseIcon").textContent = state.paused ? "▶️" : "⏸";
+        applyLanguage(state.lang);
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        applyPreset("basal");
+      });
+
+      const bindSlider = (id, prop, scale = 0.01) => {
+        document.getElementById(id).addEventListener("input", (e) => {
+          state[prop] = parseFloat(e.target.value) * scale;
+          document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        });
+      };
+
+      bindSlider("sliderGlucose", "glucose", 0.01);
+      bindSlider("sliderOxygen", "oxygen", 0.01);
+      bindSlider("sliderAdp", "adp", 0.01);
+      bindSlider("sliderDnp", "dnp", 0.01);
+      bindSlider("sliderInhibitor", "inhibitor", 0.01);
+      bindSlider("sliderTemp", "tempC", 1.0);
+
+      window.addEventListener("resize", resizeCanvases);
+
+      let lastTs = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+
+        if (!state.paused) {
+          stepBioenergetics(dt);
+          updateParticles(dt);
+          updateUIReadouts();
+        }
+
+        renderMitoCanvas();
+        renderTelemetryChart();
+        requestAnimationFrame(loop);
+      }
+
+      window.onload = function () {
+        initParticles();
+        resizeCanvases();
+        applyLanguage("es");
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>

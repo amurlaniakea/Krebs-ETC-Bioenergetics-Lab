@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+const { describe, it } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const bio = require("../src/bioenergetics.js");
+
+describe("Repository compliance & trilingual UI", () => {
+  it("enforces AGPL-3.0-or-later SPDX and author identity", () => {
+    const srcCode = fs.readFileSync("src/bioenergetics.js", "utf8");
+    const testCode = fs.readFileSync("tests/bioenergetics.test.js", "utf8");
+    const html = fs.readFileSync("index.html", "utf8");
+    assert.match(srcCode, /SPDX-License-Identifier: AGPL-3.0-or-later/);
+    assert.match(testCode, /SPDX-License-Identifier: AGPL-3.0-or-later/);
+    assert.match(html, /Pedro Sordo Mart\u00ednez/);
+    assert.match(html, /amurlaniakea@gmail\.com/);
+    assert.match(html, /https:\/\/github\.com\/amurlaniakea\/Krebs-ETC-Bioenergetics-Lab/);
+    assert.match(html, /https:\/\/dev\.to\/magopredator/);
+  });
+  it("supports ES, EN, and FR language switching", () => {
+    const html = fs.readFileSync("index.html", "utf8");
+    assert.match(html, /data-lang="es"/);
+    assert.match(html, /data-lang="en"/);
+    assert.match(html, /data-lang="fr"/);
+  });
+});
+
+describe("Bioenergetics physics & enzyme kinetics", () => {
+  it("computes Nernst delta pH term near -61.5 mV per pH unit at 310.15 K", () => {
+    const term = bio.nernstChemicalPotentialMv(0.8, 310.15);
+    assert.ok(term < -48 && term > -50);
+  });
+  it("combines membrane potential and chemical gradient into PMF", () => {
+    const pmf = bio.protonMotiveForceMv(-160, 0.8, 310.15);
+    assert.ok(pmf < -205 && pmf > -212);
+  });
+  it("follows Michaelis-Menten saturation and ATP synthase Hill response", () => {
+    assert.equal(bio.michaelisMenten(100, 10, 10), 50);
+    assert.equal(bio.michaelisMenten(100, 0, 10), 0);
+    assert.ok(bio.atpSynthesisRate(-200) > bio.atpSynthesisRate(-110));
+  });
+});
